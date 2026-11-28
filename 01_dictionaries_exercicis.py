@@ -6,6 +6,7 @@
 # Crea un diccionari anomenat estudiant amb les claus "nom", "edat" i "assignatures"
 # (aquesta última, una llista amb tres assignatures). Imprimeix-lo.
 
+
 # Exercici 2: Accedir i modificar
 # Imprimeix la segona assignatura de l'estudiant i canvia'n l'edat a un valor nou.
 
