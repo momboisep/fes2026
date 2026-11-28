@@ -12,6 +12,8 @@
 x = 3.0
 y = 4.0
 # TODO: escriu les importacions i els càlculs.
+import math as matematiques
+print(matematiques.sqrt(x*y+y*y))
 
 # Exercici 2 - Bàsic. Conversions reutilitzables
 # Importa conversions amb l'àlies conv i utilitza les seves funcions.
@@ -22,6 +24,11 @@ y = 4.0
 temperatures = [-10.0, 0.0, 25.0]
 tensions_mv = [0, 3300, 5000]
 # TODO: obtén i mostra dues llistes amb les conversions.
+import conversions as conv
+convertir_temperatures = [conv.celsius_a_kelvin(t) for t in temperatures]
+convertir_tensions = [conv.milivolts_a_volts(v) for v in tensions_mv]
+print(convertir_temperatures)
+print(convertir_tensions)
 
 # Exercici 3 - Intermedi. Resum d'una xarxa de sensors
 # Importa únicament mitjana del mòdul sensors.
@@ -30,6 +37,7 @@ tensions_mv = [0, 3300, 5000]
 # El mòdul sensors ja defineix el tractament de la llista buida.
 dades = {"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
 # TODO: reutilitza la funció importada per a cada sensor.
+
 
 # Exercici 4 - Repte opcional. Un programa reutilitzable
 # Defineix informe_sensor(nom, lectures) que retorni un diccionari amb
