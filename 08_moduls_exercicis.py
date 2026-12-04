@@ -37,8 +37,9 @@ print(convertir_tensions)
 # El mòdul sensors ja defineix el tractament de la llista buida.
 dades = {"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
 # TODO: reutilitza la funció importada per a cada sensor.
-
-
+from sensors import mitjana
+mitjana={"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
+print(mitjana)
 # Exercici 4 - Repte opcional. Un programa reutilitzable
 # Defineix informe_sensor(nom, lectures) que retorni un diccionari amb
 # les claus 'nom', 'nombre' i 'mitjana'. Reutilitza sensors.mitjana.
