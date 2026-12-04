@@ -38,8 +38,11 @@ print(convertir_tensions)
 dades = {"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
 # TODO: reutilitza la funció importada per a cada sensor.
 from sensors import mitjana
-mitjana={"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
-print(mitjana)
+mitjanes={
+    mitjana(dades["T1"]), mitjana(dades["T2"]), mitjana(dades ["T3"])
+}
+print(mitjanes)
+
 # Exercici 4 - Repte opcional. Un programa reutilitzable
 # Defineix informe_sensor(nom, lectures) que retorni un diccionari amb
 # les claus 'nom', 'nombre' i 'mitjana'. Reutilitza sensors.mitjana.
@@ -51,3 +54,4 @@ print(mitjana)
 # Protegeix TOTES les demostracions del fitxer amb __name__ == '__main__'.
 # En importar el fitxer no s'ha de mostrar cap sortida.
 # TODO: reorganitza les demostracions dels exercicis 1–3 dins de main().
+
