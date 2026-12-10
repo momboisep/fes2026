@@ -54,4 +54,12 @@ print(mitjanes)
 # Protegeix TOTES les demostracions del fitxer amb __name__ == '__main__'.
 # En importar el fitxer no s'ha de mostrar cap sortida.
 # TODO: reorganitza les demostracions dels exercicis 1–3 dins de main().
-
+def informe_sensor(nom,lectures):
+    from sensors import mitjana
+    return{
+        'nom': nom,
+        'nombre': len(lectures),
+        'mitjana': mitjana(lectures)
+    }
+print(informe_sensor('T1',[20.0,22.0]))
+print(informe_sensor('T0',[]))
