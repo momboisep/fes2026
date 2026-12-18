@@ -12,6 +12,7 @@
 # Cas límit, el missatge "" es recupera com "".
 missatge_inicial = "Sensor de tensió actiu\n"
 
+
 # Exercici 2 - Bàsic - Comptar lectures
 # Implementa comptar_lectures(ruta). Compta les línies que no queden buides
 # després d'aplicar strip(), sense convertir-les a nombres.
