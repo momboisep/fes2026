@@ -102,6 +102,18 @@ def main():
 temperatures_per_filtrar = "18.5\n25.7\n27.3\n20.5\n"
 llindar_temperatures = 25.0
 
+def filtrar_temperatures(ruta_origen, ruta_desti, llindar):
+    with open(ruta_origen, "r", encoding="utf-8") as fitxer_origen:
+        temperatures_per_filtrar = "18.5\n25.7\n27.3\n20.5\n"
+
+        with open(ruta_desti, "w", encoding="utf-8") as fitxer_desti:
+            for linia in fitxer_origen:
+                temperatures_per_filtrar=float(linia.strip())
+                if temperatures_per_filtrar >= llindar:
+                    fitxer_desti.write(f"{temperatures_per_filtrar:.1f}\n")
+
+
+
 # Exercici 6 - Intermedi - Crear un resum d'un fitxer
 # Implementa crear_resum(ruta_origen, ruta_resum).
 # Llegeix temperatures i escriu un resum amb aquest format exacte:
@@ -109,3 +121,6 @@ llindar_temperatures = 25.0
 # Entrada, "18.5\n25.7\n27.3\n20.5\n". Arrodoneix la mitjana a un decimal.
 # El fitxer buit ha de produir només:
 # "Nombre de lectures: 0\nNo hi ha dades per resumir.\n"
+
+def crear_resum(ruta_origen, ruta_resum):
+    with open(ruta_origen, )
