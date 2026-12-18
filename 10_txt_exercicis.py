@@ -11,6 +11,23 @@
 # llegir_missatge ha de retornar el mateix text amb el salt final.
 # Cas límit, el missatge "" es recupera com "".
 missatge_inicial = "Sensor de tensió actiu\n"
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+def desar_missatge(ruta,missatge):
+    with open(ruta, "w", encoding="utf-8") as fitxer:
+       fitxer.write=missatge
+
+def llegir_missatge(ruta):
+    with open(ruta,"r", encoding="utf-8") as fitxer:
+        text=fitxer.read()
+    print(repr(text))        
+
+def main():
+    with TemporaryDirectory() as carpeta:
+        ruta = Path(carpeta) / "estat.txt"
+        text=desar_missatge(ruta,missatge_inicial)
+        missatge=llegir_missatge(text)
 
 
 # Exercici 2 - Bàsic - Comptar lectures
@@ -19,6 +36,20 @@ missatge_inicial = "Sensor de tensió actiu\n"
 # Contingut inicial, "20.0\n\n21.5\n   \n". Resultat esperat, 2.
 # Un fitxer buit ha de donar 0. Si falta, propaga FileNotFoundError.
 contingut_registre = "20.0\n\n21.5\n   \n"
+comptador=0
+def comptar_lectures(ruta):
+    contingut_registre = "20.0\n\n21.5\n   \n"
+    with open(ruta, "r", encoding="utf-8") as fitxer:
+        for linia in fitxer:
+            fitxer.strip()
+            comptador=comptador+1
+    return comptador
+
+def main():
+     with TemporaryDirectory() as carpeta:
+            ruta = Path(carpeta) / "estat.txt"
+            compt=comptar_lectures(contingut_registre)
+            print("{compt}")
 
 # Exercici 3 - Intermedi - Recuperar valors vàlids
 # Implementa llegir_valides(ruta). Converteix cada línia no buida amb float.
