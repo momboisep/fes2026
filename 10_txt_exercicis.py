@@ -57,7 +57,21 @@ def main():
 # El contracte d'aquest exercici només inclou decimals finits o text invàlid.
 # Entrada, "20.0\nerror\n\n22.0\n". Sortida, [20.0, 22.0].
 # Cas límit, totes les línies invàlides o buides han de retornar [].
-contingut_amb_error = "20.0\nerror\n\n22.0\n"
+def llegir_valides(ruta):
+    contingut_amb_error = "20.0\nerror\n\n22.0\n"
+    with open(ruta, "r", encoding="uft-8") as fitxer:
+        for linia in fitxer:
+            text= fitxer.strip()
+            if text:
+                contingut_amb_error.append(float(text))
+    return contingut_amb_error
+
+def main():
+    with TemporaryDirectory as carpeta:
+        ruta=Path(carpeta)
+        dades=llegir_valides(ruta)
+        print("{dades}")
+
 
 # Exercici 4 - Repte opcional - Registre acumulatiu
 # Implementa afegir_esdeveniment(ruta, missatge) amb mode a.
@@ -66,7 +80,17 @@ contingut_amb_error = "20.0\nerror\n\n22.0\n"
 # Amb un fitxer inicialment absent i les crides amb "Inici" i "Aturada",
 # la lectura completa ha de donar "Inici\nAturada\n".
 # Repetir "Inici" ha d'afegir una tercera línia, conservant les dues anteriors.
-esdeveniments = ["Inici", "Aturada"]
+
+def afegir_esdeveniment(ruta, missatge):
+    with open(ruta, "w", encoding="uft-8") as fitxer:
+        fitxer.write(missatge + "/n")
+    
+def main():
+    with TemporaryDirectory as carpeta:
+            ruta=Path(carpeta)
+            esdeveniments = ["Inici", "Aturada"]
+            casos=afegir_esdeveniment(ruta,esdeveniments)
+            print("{casos}")
 
 # Exercici 5 - Intermedi - Filtrar temperatures
 # Implementa filtrar_temperatures(ruta_origen, ruta_desti, llindar).
